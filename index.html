@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável</title>
+    <style>
+        /* Configurações Globais e Cores da Terra/Natureza */
+        :root {
+            --verde-principal: #2E5A44;
+            --verde-claro: #4A7A61;
+            --terracota: #C87A53;
+            --palha: #F9F6F0;
+            --texto-escuro: #2B2D2F;
+            --branco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--palha);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: var(--branco);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--verde-principal);
+        }
+
+        .logo span {
+            color: var(--terracota);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-escuro);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--verde-principal);
+        }
+
+        /* Seção Hero (Banner Principal) */
+        .hero {
+            background: linear-gradient(rgba(46, 90, 68, 0.8), rgba(46, 90, 68, 0.6)), url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=1470') no-repeat center center/cover;
+            color: var(--branco);
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn-principal {
+            background-color: var(--terracota);
+            color: var(--branco);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .btn-principal:hover {
+            background-color: #B3653F;
+        }
+
+        /* Seções de Conteúdo Geral */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .secao-titulo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .secao-titulo h2 {
+            font-size: 2.2rem;
+            color: var(--verde-principal);
+            margin-bottom: 10px;
+        }
+
+        .secao-titulo p {
+            color: #666;
+            font-style: italic;
+        }
+
+        /* Grid de Pilares (Equilíbrio) */
+        .pilares-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pilar-card {
+            background-color: var(--branco);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-top: 5px solid var(--verde-claro);
+            transition: transform 0.3s;
+        }
+
+        .pilar-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .pilar-card h3 {
+            color: var(--verde-principal);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        /* Seção Humanizada / Manifesto */
+        .manifesto-bg {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+        }
+
+        .manifesto-conteudo {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .manifesto-conteudo p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        /* Formulário de Contato / Engajamento */
+        .contato-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--branco);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--verde-claro);
+        }
+
+        .btn-enviar {
+            background-color: var(--verde-principal);
+            color: var(--branco);
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-enviar:hover {
+            background-color: var(--verde-claro);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: #1e3b2c;
+            color: rgba(255,255,255,0.8);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">Agro<span>Forte</span></div>
+            <nav>
+                <ul>
+                    <li><a href="#proposito">Nosso Propósito</a></li>
+                    <li><a href="#pilares">Pilares do Equilíbrio</a></li>
+                    <li><a href="#manifesto">Manifesto</a></li>
+                    <li><a href="#contato">Una-se a Nós</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Agro Forte, Futuro Sustentável</h1>
+            <p>A força que alimenta o mundo caminha lado a lado com o respeito à terra. Conheça como a harmonia entre produção e preservação constrói o amanhã.</p>
+            <a href="#proposito" class="btn-principal">Descubra Como</a>
+        </div>
+    </section>
+
+    <section id="proposito" class="container">
+        <div class="secao-titulo">
+            <h2>O Equilíbrio é a Nossa Semente</h2>
+            <p>Produzir com inteligência para colher um futuro viável</p>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto; text-align: center; color: #555;">
+            <p style="margin-bottom: 20px; font-size: 1.1rem;">
+                Não existe futuro para a agricultura sem o cuidado com o meio ambiente, assim como não há desenvolvimento social sem a força do campo. Entendemos que o produtor rural é o verdadeiro guardião da terra. 
+            </p>
+            <p style="font-size: 1.1rem;">
+                Unir tecnologia de ponta, respeito à biodiversidade e valorização humana é o caminho para garantir mesas fartas hoje e solo fértil para as próximas gerações.
+            </p>
+        </div>
+    </section>
+
+    <section id="pilares" style="background-color: rgba(0,0,0,0.01); padding: 20px 0;">
+        <div class="container">
+            <div class="secao-titulo">
+                <h2>Como Transformamos Intenção em Prática</h2>
+                <p>Ações reais que sustentam a nossa produção</p>
+            </div>
+            
+            <div class="pilares-grid">
+                <div class="pilar-card">
+                    <h3>Tecnologia Verde</h3>
+                    <p>Uso de agricultura de precisão, drones e inteligência de dados para otimizar recursos, evitando o desperdício de água e insumos no solo.</p>
+                </div>
+                <div class="pilar-card">
+                    <h3>Conservação de Recursos</h3>
+                    <p>Práticas como o plantio direto, rotação de culturas e a preservação de nascentes protegem a saúde da terra e combatem as mudanças climáticas.</p>
+                </div>
+                <div class="pilar-card">
+                    <h3>Valorização Humana</h3>
+                    <p>O campo é feito de pessoas. Apoiar a agricultura familiar, garantir condições dignas de trabalho e fixar o jovem no campo com inovação.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="manifesto" class="manifesto-bg">
+        <div class="container">
+            <div class="manifesto-conteudo">
+                <h2 style="font-size: 2rem; margin-bottom: 25px;">Nosso Manifesto pelo Amanhã</h2>
+                <p>"Olhamos para o horizonte e vemos um campo verde, vivo e próspero. Acreditamos no calo das mãos que cultivam e na mente aberta para a ciência que protege. Nosso compromisso não é apenas com a safra do ano, mas com a vida que pulsa em cada hectare."</p>
+                <span style="display:block; margin-top: 15px; color: var(--terracota); font-weight: bold;">— Voz do Campo Sustentável</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="container">
+        <div class="secao-titulo">
+            <h2>Faça Parte Desse Futuro</h2>
+            <p>Seja você produtor, parceiro ou cidadão consciente, sua voz importa.</p>
+        </div>
+
+        <div class="contato-form">
+            <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Obrigado por se conectar conosco! Juntos cultivamos o futuro.');">
+                <div class="form-group">
+                    <label for="nome">Seu Nome</label>
+                    <input type="text" id="nome" placeholder="Ex: Maria Silva" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Seu E-mail</label>
+                    <input type="email" id="email" placeholder="Ex: maria@campo.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensagem">Como você enxerga o equilíbrio no agro?</label>
+                    <textarea id="mensagem" rows="4" placeholder="Compartilhe sua história ou ideia conosco..." required></textarea>
+                </div>
+                <button type="submit" class="btn-enviar">Enviar Mensagem</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Agro Forte, Futuro Sustentável. Todos os direitos reservados.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">Cultivando relações transparentes entre o campo, a cidade e a natureza.</p>
+    </footer>
+
+</body>
+</html>
